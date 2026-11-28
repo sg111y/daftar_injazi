@@ -1,0 +1,71 @@
+{
+  "app": "masahat-amali",
+  "version": 2,
+  "title": "ذخيرة طالب العلم",
+  "mode": "same",
+  "projects": [
+    {
+      "id": "o0",
+      "name": "التفسير",
+      "desc": "مشجّرات أسانيد التفسير عن الصحابة",
+      "url": "https://sg111y.github.io/-tafsir-isnad/index.html",
+      "icon": "🕌",
+      "kind": "book",
+      "color": "#1f2a44"
+    },
+    {
+      "id": "o1",
+      "name": "جمع الصحيحين",
+      "desc": "أسانيد أخضر — شجرة الأسانيد",
+      "url": "https://sg111y.github.io/alsahih/index.html",
+      "icon": "📗",
+      "kind": "book",
+      "color": "#2f4a43"
+    },
+    {
+      "id": "o2",
+      "name": "الجمع المسند",
+      "desc": "الجمع المسند بين الصحيحين بالأسانيد",
+      "url": "https://sg111y.github.io/Algma3/",
+      "icon": "📜",
+      "kind": "book",
+      "color": "#5e1a33"
+    },
+    {
+      "id": "o3",
+      "name": "المرسلون",
+      "desc": "الرواة المرسلون وتراجمهم",
+      "url": "https://sg111y.github.io/Mrasil/",
+      "icon": "🔖",
+      "kind": "book",
+      "color": "#3b3226"
+    },
+    {
+      "id": "o4",
+      "name": "رواة السنة",
+      "desc": "جداول رواة السنة واختبار الحفظ",
+      "url": "https://sg111y.github.io/rawat-alsunna/",
+      "icon": "📚",
+      "kind": "book",
+      "color": "#6b5530"
+    },
+    {
+      "id": "o5",
+      "name": "أسانيد الصحابة",
+      "desc": "مذاكرة تفاعلية لأسانيد الصحابة",
+      "url": "https://sg111y.github.io/Isnad/index.html",
+      "icon": "🧭",
+      "kind": "book",
+      "color": "#4a3a5c"
+    },
+    {
+      "id": "o6",
+      "name": "دفتر إنجازي",
+      "desc": "للتدوين ومتابعة الإنجاز",
+      "url": "https://sg111y.github.io/daftar_injazi/",
+      "icon": "✍️",
+      "kind": "notebook",
+      "color": "#5a3a2a"
+    }
+  ]
+}
