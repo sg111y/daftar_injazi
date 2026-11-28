@@ -65,6 +65,7 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--gold);box-s
 <main>
 <section id="today" class="view">
 <div class="row between section"><div><h2 id="todayTitle">إنجاز اليوم</h2><div class="muted" id="todayDate"></div></div><button onclick="openTask()">＋ إضافة مهمة</button></div>
+<div id="backupNotice" class="notice hidden section"><b>حافظ على إنجازك:</b> لا توجد مزامنة مفعّلة ولم تُنزّل نسخة احتياطية منذ مدة، وبياناتك محفوظة في هذا الجهاز فقط.<div class="row" style="margin-top:8px"><button onclick="backupNow()">تنزيل نسخة الآن</button><button class="secondary" onclick="snoozeBackup()">ذكّرني بعد أسبوع</button></div></div>
 <div class="card quote section" id="quoteCard"><div class="qt" id="qText"></div><div class="qs" id="qSrc"></div><div class="qa"><button class="secondary" onclick="nextQuote()">اقتباس آخر</button></div></div>
 <div class="grid section">
 <div class="card stat"><small>مهام اليوم</small><strong id="todayTotal">0</strong></div><div class="card stat"><small>المكتمل</small><strong id="todayDone">0</strong></div><div class="card stat"><small>نسبة الإنجاز</small><strong id="todayRate">0%</strong></div><div class="card stat"><small>أيام بها إنجاز</small><strong id="activeDays">0</strong></div>
@@ -92,7 +93,19 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--gold);box-s
 <div class="card section"><h2>ربط Supabase</h2><label>رابط المشروع (Project URL)</label><input id="sbUrl" placeholder="https://xxxx.supabase.co"><label>المفتاح العام (anon / publishable key)</label><input id="sbKey" placeholder="مفتاح Supabase العام"><div class="formgrid"><div><label>البريد الإلكتروني</label><input id="sbEmail" type="email" placeholder="name@example.com"></div><div><label>كلمة المرور</label><input id="sbPassword" type="password" placeholder="كلمة المرور"></div></div><div class="row section"><button onclick="cloudAuth('signup')">إنشاء حساب</button><button onclick="cloudAuth('login')">تسجيل الدخول</button><button class="secondary" onclick="cloudSync()">مزامنة الآن</button><button class="danger" onclick="cloudLogout()">تسجيل الخروج</button></div><div id="cloudMessage" class="muted"></div></div>
 <div class="card section"><div class="row between"><div><h2>الاقتباسات</h2><div class="muted" style="font-size:13px">أقوال من السنة وأهل الحديث في الجد والمداومة، تظهر أعلى «إنجاز اليوم».</div></div><label style="margin:0;display:flex;gap:8px;align-items:center"><input type="checkbox" id="showQuotes" style="width:auto" onchange="setQuotes(this.checked)"> إظهار</label></div></div>
 <div class="card section"><div class="row between"><h2>إدارة المجالات</h2><button onclick="openCat()">＋ مجال جديد</button></div><div class="muted" style="font-size:13px">أضف مجالاتك الخاصة وعدّلها ورتّبها؛ تظهر تلقائيًا في المهام والإحصائيات والتقرير.</div><div id="catList"></div></div>
-<div class="card section"><h2>النسخ الاحتياطي</h2><div class="row"><button onclick="exportBackup()">تنزيل نسخة JSON</button><label style="margin:0"><input type="file" id="importFile" accept=".json,application/json" onchange="importBackup(event)"></label></div></div>
+<div class="card section"><h2>النسخ الاحتياطي</h2><div class="row"><button onclick="exportBackup()">تنزيل نسخة JSON</button></div>
+<label style="margin-top:12px">رفع نسخة JSON (استيراد)</label><input type="file" id="importFile" accept=".json,application/json" onchange="importBackup(event)">
+<details style="margin-top:16px;line-height:2"><summary style="cursor:pointer;font-weight:700;color:#6e3a46">كيف أستعيد إنجازي إذا ظهر فارغاً أو فُقد؟</summary>
+<p class="muted" style="margin:8px 0 4px"><b>الحالة الأولى: إنجازاتك ظاهرة في مكان وفارغة في مكان آخر</b> (مثل اختصار الشاشة الرئيسية وSafari، فكل منهما يحفظ بياناته منفصلة):</p>
+<ol style="margin:0;padding-inline-start:22px">
+<li>افتح دفتر إنجازي في المكان الذي <b>فيه إنجازاتك</b>، وادخل «الإعدادات».</li>
+<li>اضغط «تنزيل نسخة JSON» واحفظ الملف في تطبيق «الملفات».</li>
+<li>افتح دفتر إنجازي في المكان <b>الفارغ</b>، وادخل «الإعدادات» ثم هذا القسم «النسخ الاحتياطي».</li>
+<li>اضغط خانة «رفع نسخة JSON (استيراد)» أعلاه، واختر الملف المحفوظ.</li>
+<li>بعد ظهور رسالة نجاح الاستيراد تعود مهامك وإنجازاتك ومجالاتك.</li>
+</ol>
+<p class="muted" style="margin:10px 0 4px"><b>الحالة الثانية: فعّلت المزامنة السحابية سابقاً:</b> افتح قسم المزامنة السحابية في الإعدادات في المكان الفارغ وسجّل الدخول، فتعود بياناتك تلقائياً دون ملف.</p>
+<p class="muted" style="margin:10px 0 0"><b>تنبيه:</b> الاستيراد يستبدل ما في المكان الحالي (وتُحفظ نسخة منه تلقائياً في المتصفح). لا تمسح بيانات الموقع من Safari قبل تنزيل نسخة. وإن لم تكن لديك نسخة ولا مزامنة فلا يمكن استرجاع ما مُسح، فاحرص على تنزيل نسخة بين وقت وآخر.</p></details></div>
 </section>
 </main><div class="footer">دفتر إنجازي · لا يشترط الكمال، المهم أن تعود وتواصل</div>
 </div>
@@ -106,6 +119,7 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--gold);box-s
 <div class="notice" style="margin-top:10px">عند تغيير الجدول يسري الجديد من اليوم، وتبقى سجلات الأيام السابقة وإحصاءاتها كما هي.<div id="schedHist" class="hint"></div></div><label><input type="checkbox" id="taskActive" checked style="width:auto"> مهمة نشطة</label><div class="row section"><button onclick="saveTask()">حفظ المهمة</button><button class="secondary" onclick="closeModal()">إلغاء</button></div></div></div>
 <div id="catModal" class="hidden overlay"><div class="card" style="max-width:480px;margin:6vh auto"><div class="row between"><h2 id="catModalTitle">مجال جديد</h2><button class="secondary" onclick="closeCat()">إغلاق</button></div><input type="hidden" id="catId"><label>اسم المجال</label><input id="catName" placeholder="مثال: اللغة الإنجليزية"><label>الرمز (إيموجي أو حرف)</label><input id="catIcon" maxlength="4"><div class="chips" id="iconChips"></div><label>اللون</label><input type="color" id="catColor" style="height:46px;padding:3px"><div class="chips" id="colorChips"></div><div class="row section"><button onclick="saveCat()">حفظ المجال</button><button class="secondary" onclick="closeCat()">إلغاء</button></div></div></div>
 <div id="moveModal" class="hidden overlay" style="z-index:6"><div class="card" style="max-width:480px;margin:12vh auto"><h2>حذف المجال</h2><p id="moveMsg" class="muted"></p><label>انقل مهام هذا المجال إلى</label><select id="moveTo"></select><div class="row section"><button class="danger" onclick="confirmDelCat()">حذف المجال ونقل المهام</button><button class="secondary" onclick="$('moveModal').classList.add('hidden')">إلغاء</button></div></div></div>
+<div id="welcome" class="hidden overlay" style="z-index:7"><div class="card" style="max-width:480px;margin:10vh auto;text-align:center"><h2 style="font-size:26px">أهلاً بك في دفتر إنجازي</h2><p class="muted">هل لديك نسخة؟ استوردها، أو سجّل الدخول للمزامنة لتعود بياناتك.</p><div class="row" style="flex-direction:column;margin-top:12px"><button onclick="$('importFile').click()">استيراد نسخة JSON</button><button class="secondary" onclick="welcomeSync()">تسجيل الدخول للمزامنة</button><button class="secondary" onclick="welcomeStart()">ابدأ من جديد</button></div><p class="hint" style="margin-top:12px">بياناتك تُحفظ في هذا الجهاز فقط ما لم تفعّل المزامنة، فنزّل نسخة JSON من الإعدادات بين وقت وآخر.</p></div></div>
 <script>
 const $=id=>document.getElementById(id), today=()=>dateKey(new Date()), dateKey=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 /* ===== v2: المجالات المخصصة + جداول التكرار ===== */
@@ -170,6 +184,19 @@ let qi=dn(today())%QUOTES.length;
 function renderQuote(){let on=localStorage.getItem('hideQuotes')!=='1',c=$('quoteCard');c&&c.classList.toggle('hidden',!on);$('showQuotes').checked=on;if(on){let q=QUOTES[qi%QUOTES.length];$('qText').textContent='«'+q.t+'»';$('qSrc').textContent=q.s}}
 function nextQuote(){qi++;renderQuote()}
 function setQuotes(v){localStorage.setItem('hideQuotes',v?'0':'1');renderQuote()}
+
+/* حماية البيانات: ترحيب عند الفتح الفارغ + تنبيه نسخة احتياطية هادئ */
+function emptyData(){return !data.tasks.length&&!Object.keys(data.logs).some(k=>doneCount(k)>0)}
+function renderWelcome(){$('welcome').classList.toggle('hidden',!(emptyData()&&!localStorage.getItem('daftarWelcomeDone')));
+if(!localStorage.getItem('daftarFirstSeen'))localStorage.setItem('daftarFirstSeen',String(Date.now()));
+let cloud=false;try{cloud=!!JSON.parse(localStorage.getItem('sbSession')||'null')?.access_token}catch(e){}
+let ref=Number(localStorage.getItem('daftarLastBackup'))||Number(localStorage.getItem('daftarFirstSeen')),snooze=Number(localStorage.getItem('daftarRemindUntil'))||0,now=Date.now();
+$('backupNotice').classList.toggle('hidden',!(data.tasks.length>0&&!cloud&&now-ref>7*864e5&&now>snooze))}
+function welcomeStart(){localStorage.setItem('daftarWelcomeDone','1');renderWelcome()}
+function welcomeSync(){welcomeStart();showSettings();$('sbUrl').scrollIntoView({behavior:'smooth',block:'center'})}
+function backupNow(){exportBackup();renderWelcome()}
+function snoozeBackup(){localStorage.setItem('daftarRemindUntil',String(Date.now()+7*864e5));renderWelcome()}
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(function(){})}catch(e){}
 /* ===== الواجهة ===== */
 function renderToday(){let d=selectedDate,ts=dayStat(d).ts,l=getLog(d),done=ts.filter(t=>l[t.id]).length,rate=ts.length?Math.round(done/ts.length*100):0;
 $('todayTitle').textContent=d===today()?'إنجاز اليوم':'إنجاز يوم '+d;$('todayDate').textContent=dateObj(d).toLocaleDateString('ar-SA',{weekday:'long',year:'numeric',month:'long',day:'numeric'});$('todayTotal').textContent=ts.length;$('todayDone').textContent=done;$('todayRate').textContent=rate+'%';$('todayBar').style.width=rate+'%';$('dayBadge').textContent=rate===100&&ts.length?'أحسنت، أتممت مهام اليوم':'كل خطوة تُحسب';
@@ -188,7 +215,7 @@ let t=new Date(),ms=[];for(let i=11;i>=0;i--){let d=new Date(t.getFullYear(),t.g
 $('monthStats').innerHTML=ms.map(([m,r])=>`<div class="task"><span class="name">${m}</span><div class="progress" style="width:55%"><span style="width:${r.rate}%"></span></div><b>${r.done}/${r.due}</b></div>`).join('')}
 function renderReport(){let y=$('reportYear').value||String(new Date().getFullYear()),a=aggregate(y);$('rDone').textContent=a.done;$('rDays').textContent=a.days;$('rTotal').textContent=a.due;$('rRate').textContent=a.rate+'%';$('reportCategories').innerHTML=catRows(a.cats);
 let rows=[];for(let m=1;m<=12;m++){let p=y+'-'+String(m).padStart(2,'0'),r=range(p+'-01',p+'-'+new Date(Number(y),m,0).getDate());rows.push(`<div class="task"><span class="name">${new Date(Number(y),m-1,1).toLocaleDateString('ar-SA',{month:'long'})}</span><b>${r.done} / ${r.due}</b></div>`)}$('reportMonths').innerHTML=rows.join('')}
-function renderAll(){fillCatSelect($('taskCat'),$('taskCat').value);renderToday();renderLibrary();renderCalendar();renderStats();renderReport();renderCats();renderQuote()}
+function renderAll(){fillCatSelect($('taskCat'),$('taskCat').value);renderToday();renderLibrary();renderCalendar();renderStats();renderReport();renderCats();renderQuote();renderWelcome()}
 /* ===== نافذة المهمة وجدول التكرار ===== */
 function syncRepeat(){let t=$('taskRepeat').value;$('repWeekly').classList.toggle('hidden',t!=='weekly');$('repCustom').classList.toggle('hidden',t!=='custom');$('repStart').classList.toggle('hidden',t==='custom');
 $('startLabel').textContent=t==='once'?'تاريخ المهمة':t==='alternate'?'يوم التنفيذ الأول':'تاريخ بداية التكرار';$('startHint').textContent=t==='alternate'?'تُنفَّذ المهمة في يوم البداية، وتتوقف في اليوم التالي، ثم تعود وهكذا.':t==='once'?'':'لا تظهر المهمة قبل هذا التاريخ.'}
@@ -230,7 +257,7 @@ pendingDel=id;$('moveMsg').textContent=`في هذا المجال ${n} مهمة. 
 function confirmDelCat(){let to=$('moveTo').value;if(!to||to===pendingDel)return;data.tasks.forEach(t=>{if(t.categoryId===pendingDel){t.categoryId=to;t.mod=Date.now()}});doDelCat(pendingDel)}
 function doDelCat(id){data.categories=data.categories.filter(c=>c.id!==id);(data.deleted=data.deleted||{})[id]=Date.now();$('moveModal').classList.add('hidden');pendingDel=null;commit()}
 function exportCSV(){let rows=[['التاريخ','المهمة','المجال','الإنجاز']];for(let[d,l]of Object.entries(data.logs))for(let[id,v]of Object.entries(l)){let t=data.tasks.find(x=>x.id===id);rows.push([d,t?.name||'مهمة سابقة',t?catOf(t.categoryId).name:'',v?'مكتملة':'غير مكتملة'])}let csv='\ufeff'+rows.map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(',')).join('\n');download(new Blob([csv],{type:'text/csv;charset=utf-8'}),'daftar-injazi.csv')}
-function importBackup(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x.tasks||!x.logs)throw 0;localStorage.setItem('daftarBeforeImport',JSON.stringify(data));data=migrate(x);persist();renderAll();if(supa)cloudSync();alert('تم استيراد النسخة الاحتياطية (حُفظت بياناتك السابقة تلقائيًا في المتصفح)')}catch{alert('الملف غير صالح')}};r.readAsText(f);e.target.value=''}
+function importBackup(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x.tasks||!x.logs)throw 0;localStorage.setItem('daftarBeforeImport',JSON.stringify(data));data=migrate(x);persist();renderAll();if(supa)cloudSync();localStorage.setItem('daftarLastBackup',String(Date.now()));alert('تم استيراد النسخة الاحتياطية (حُفظت بياناتك السابقة تلقائيًا في المتصفح)')}catch{alert('الملف غير صالح')}};r.readAsText(f);e.target.value=''}
 
 function persist(){try{localStorage.setItem('daftarData',JSON.stringify(data))}catch(e){alert('تعذّر الحفظ على هذا الجهاز (المساحة ممتلئة؟). نزّل نسخة JSON احتياطية الآن.')}}
 function dateObj(k){return new Date(k+'T12:00:00')}
@@ -242,7 +269,7 @@ function selectDay(k){selectedDate=k;renderCalendar();renderToday()}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.view').forEach(x=>x.classList.add('hidden'));$(b.dataset.tab).classList.remove('hidden')}));
 function showSettings(){document.querySelectorAll('.view').forEach(x=>x.classList.add('hidden'));$('settings').classList.remove('hidden');document.querySelectorAll('[data-tab]').forEach(x=>x.classList.remove('active'))}
-function exportBackup(){let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});download(blob,'daftar-injazi-backup.json')}
+function exportBackup(){let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});localStorage.setItem('daftarLastBackup',String(Date.now()));download(blob,'daftar-injazi-backup.json')}
 function download(blob,name){let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();URL.revokeObjectURL(a.href)}
 // Cloud sync: Supabase REST API; each account owns one JSON snapshot row.
 async function cloudAuth(mode){let url=$('sbUrl').value.trim().replace(/\/$/,''),key=$('sbKey').value.trim(),email=$('sbEmail').value.trim(),password=$('sbPassword').value;if(!url||!key||!email||!password){$('cloudMessage').textContent='أدخل رابط المشروع والمفتاح والبريد وكلمة المرور.';return}localStorage.setItem('sbUrl',url);localStorage.setItem('sbKey',key);try{let res=await fetch(url+'/auth/v1/'+(mode==='signup'?'signup':'token?grant_type=password'),{method:'POST',headers:{'Content-Type':'application/json','apikey':key},body:JSON.stringify({email,password})});let j=await res.json();if(!res.ok)throw Error(j.msg||j.message||j.error_description||'تعذر تسجيل الدخول');session=j.access_token;localStorage.setItem('sbSession',JSON.stringify(j));supa={url,key};$('cloudStatus').textContent='● متصل بالسحابة';$('cloudMessage').textContent=mode==='signup'?'تم إنشاء الحساب. قد تحتاج إلى تأكيد بريدك الإلكتروني ثم تسجيل الدخول.':'تم تسجيل الدخول؛ جارٍ تحميل بياناتك.';if(mode==='login')await cloudSync(true)}catch(e){$('cloudMessage').textContent=e.message}}
